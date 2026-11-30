@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101017">
+  <title>Em busca da nota 7.0 · Órbita Arcade</title>
+  <link rel="icon" href="assets/orbita.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="icons.js"></script>
+  <script defer src="campus.js"></script>
+  <script defer src="actors.js"></script>
+  <script defer src="chamados.js"></script>
+  <script defer src="runner.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="arcade.js"></script>
+</head>
+<body>
+  <header class="mast"><div class="mast-inner">
+    <div class="brand" aria-label="Órbita Arcade"><img src="assets/orbita.svg" width="34" height="32" alt=""><strong>ÓRBITA</strong><span>ARCADE</span></div>
+    <nav aria-label="Opções do jogo">
+      <button class="utility" id="sound" aria-pressed="true"><i data-icon="volume"></i><span>Som ligado</span></button>
+      <button class="utility" id="expand" aria-label="Tela cheia" aria-pressed="false"><i data-icon="expand"></i><span>Tela cheia</span></button>
+    </nav>
+  </div></header>
+  <main>
+    <section id="cabinet" aria-label="Em busca da nota 7.0, jogo de plataforma">
+      <div class="hud">
+        <div class="metric health"><img class="portrait" src="assets/actors/portrait.png" alt=""><div><div class="label">VIDA</div><div class="hearts" id="hearts" role="img" aria-label="1 vida"><i data-pixel="heart"></i></div></div></div>
+        <div class="metric"><div class="label">PONTOS</div><div class="score-row"><strong id="score">000000</strong></div></div>
+        <div class="metric"><div class="label">ALUNOS</div><div class="amount"><i data-pixel="student"></i><strong id="students">00</strong></div></div>
+        <div class="metric reputation"><div class="label">NOTA</div><strong id="grade">0,0</strong><span class="target"> / 7,0</span></div>
+        <div class="metric route"><div class="route-caption"><label class="label" for="distance">PROGRESSO</label><span id="percent">0%</span></div><div class="route-row"><progress id="distance" class="track" max="100" value="0"></progress><img class="award-icon" src="assets/reclame-aqui/trofeu.png" alt=""></div></div>
+        <button id="pause" class="pause" aria-label="Pausar partida" title="Pausar (Esc)" hidden><i data-icon="pause"></i></button>
+      </div>
+      <aside id="ticket-panel" hidden aria-label="Chamado do campus">
+        <div class="ticket-copy"><div class="ticket-heading"><span id="ticket-label"></span><button id="read-ticket" type="button" hidden>Pausar para ler</button></div><strong id="ticket-question"></strong></div>
+        <div id="routes" hidden><div class="choice upper"><b><i aria-hidden="true">↑</i> PULAR</b><span id="route-upper"></span></div><div class="choice lower"><b><i aria-hidden="true">→</i> CHÃO</b><span id="route-lower"></span></div></div>
+      </aside>
+      <section id="viewport" aria-label="Área de jogo">
+        <canvas id="stage" width="640" height="260" aria-label="Percurso lateral no campus. Use espaço ou toque para pular."></canvas>
+        <div class="shade"></div>
+        <div class="splash" id="splash">
+          <h1 id="title"><canvas id="wordmark" width="114" height="47" aria-label="Em busca da nota 7.0">Em busca da nota 7.0</canvas></h1>
+          <h2 id="state-title" hidden></h2>
+          <p id="blurb">Resolva 7 dos 10 chamados do campus para ganhar o troféu Reclame AQUI.</p>
+          <div id="result" hidden></div>
+          <div class="actions"><button class="play" id="play" disabled><i data-icon="play"></i><span>Carregando</span></button><button id="back" class="back" hidden>Menu inicial</button></div>
+        </div>
+      </section>
+      <div class="statusbar"><div class="status"><img class="mobile-portrait" src="assets/actors/portrait.png" alt=""><b></b><span id="status">AGUARDANDO INÍCIO</span></div><div class="place"><i data-icon="pin"></i><span id="place">CAMPUS ASTRAL</span></div></div>
+    </section>
+    <section class="guide" aria-labelledby="how"><div class="guide-head"><h2 id="how"><i data-icon="controller"></i>Como jogar</h2><span class="guide-rule"></span><div class="best"><img class="award-icon" src="assets/reclame-aqui/trofeu.png" alt="">RECORDE <b id="best">000000</b></div></div>
+      <div class="cards">
+        <article><div class="art-tile mint"><i data-pixel="jump"></i></div><div><h3>Pule os obstáculos</h3><p>Pressione <kbd>Espaço</kbd> ou toque na tela. <br>Segure para saltar mais alto.</p></div></article>
+        <article><div class="art-tile lilac"><i data-pixel="hammer"></i></div><div><h3>Atenda os alunos</h3><p>Leia as opções e escolha a rota na placa. Se precisar de mais tempo, use <strong>Pausar para ler</strong>.</p></div></article>
+        <article><div class="art-tile peach"><i data-pixel="saucer"></i></div><div><h3>Escape da abdução</h3><p>Você tem uma vida. Desvie dos obstáculos e chegue com nota 7,0 para levar o troféu.</p></div></article>
+      </div>
+    </section>
+  </main>
+  <div id="ticket-announce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="announce" class="sr-only" aria-live="polite"></div>
+</body>
+</html>
